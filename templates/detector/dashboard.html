@@ -1,0 +1,270 @@
+{% extends "detector/base.html" %}
+
+
+{% block title %}
+Dashboard | SpamGuard
+{% endblock %}
+
+
+{% block content %}
+
+<header class="topbar">
+
+    <div>
+
+        <h1>
+            Dashboard
+        </h1>
+
+        <p>
+            Overview of your email spam detection system
+        </p>
+
+    </div>
+
+
+    <a
+        href="/gmail/"
+        class="gmail-button"
+    >
+
+        <span>
+            ✉
+        </span>
+
+        Gmail Inbox
+
+    </a>
+
+</header>
+
+
+{% if model_error %}
+
+<div class="alert error">
+
+    <strong>
+        Model Error:
+    </strong>
+
+    {{ model_error }}
+
+</div>
+
+{% endif %}
+
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon total">
+            ✉
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Manual Checks
+            </span>
+
+            <h2>
+                {{ total|default:0 }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon spam">
+            !
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Spam Detected
+            </span>
+
+            <h2>
+                {{ spam_count|default:0 }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon safe">
+            ✓
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Safe Emails
+            </span>
+
+            <h2>
+                {{ ham_count|default:0 }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon accuracy">
+            %
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Spam Rate
+            </span>
+
+            <h2>
+                {{ spam_percentage|default:0 }}%
+            </h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="welcome-card">
+
+    <div class="welcome-content">
+
+        <span class="welcome-label">
+            MACHINE LEARNING
+        </span>
+
+        <h2>
+            Intelligent Email Spam Detection
+        </h2>
+
+        <p>
+            Use the trained Naive Bayes model to identify
+            suspicious email messages or connect your Gmail
+            inbox for automated analysis.
+        </p>
+
+
+        <div class="welcome-actions">
+
+            <a
+                href="/manual/"
+                class="primary-action"
+            >
+                Check an Email
+            </a>
+
+
+            <a
+                href="/gmail/"
+                class="secondary-action"
+            >
+                Analyze Gmail
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="welcome-visual">
+
+        <div class="shield">
+            🛡
+        </div>
+
+        <span>
+            Protected by
+            Machine Learning
+        </span>
+
+    </div>
+
+</section>
+
+
+<section class="info-grid">
+
+    <div class="info-card">
+
+        <div class="info-card-icon">
+            🧠
+        </div>
+
+        <h3>
+            Naive Bayes
+        </h3>
+
+        <p>
+            A trained Multinomial Naive Bayes classifier
+            analyzes email text and predicts whether it
+            belongs to the spam or legitimate category.
+        </p>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <div class="info-card-icon">
+            ✎
+        </div>
+
+        <h3>
+            Manual Analysis
+        </h3>
+
+        <p>
+            Paste any email message and independently
+            check its classification and confidence score.
+        </p>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <div class="info-card-icon">
+            📧
+        </div>
+
+        <h3>
+            Gmail Integration
+        </h3>
+
+        <p>
+            Connect Gmail through OAuth and analyze
+            recent inbox messages automatically.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        Email Spam Detection System
+        • Django • Naive Bayes • Gmail API
+    </p>
+
+</footer>
+
+{% endblock %}

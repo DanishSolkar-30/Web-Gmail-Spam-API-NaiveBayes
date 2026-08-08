@@ -1,0 +1,166 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Email Spam Detection
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'detector/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ✉
+            </div>
+
+            <div class="brand-text">
+
+                <h2>
+                    SpamGuard
+                </h2>
+
+                <span>
+                    Email Intelligence
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a
+                href="/"
+                class="nav-item
+                {% if request.path == '/' %}
+                    active
+                {% endif %}"
+            >
+
+                <span class="nav-icon">
+                    ▦
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="/manual/"
+                class="nav-item
+                {% if '/manual/' in request.path %}
+                    active
+                {% endif %}"
+            >
+
+                <span class="nav-icon">
+                    ✎
+                </span>
+
+                Manual Check
+
+            </a>
+
+
+            <a
+                href="/gmail/"
+                class="nav-item
+                {% if '/gmail/' in request.path %}
+                    active
+                {% endif %}"
+            >
+
+                <span class="nav-icon">
+                    ✉
+                </span>
+
+                Gmail Inbox
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="model-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+
+                    <strong>
+                        Naive Bayes
+                    </strong>
+
+                    <small>
+
+                        {% if model_loaded %}
+
+                            Model Ready
+
+                        {% else %}
+
+                            Model Error
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+{% block scripts %}
+{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,357 @@
+{% extends "detector/base.html" %}
+
+
+{% block title %}
+Gmail Inbox | SpamGuard
+{% endblock %}
+
+
+{% block content %}
+
+<header class="topbar">
+
+    <div>
+
+        <h1>
+            Gmail Inbox
+        </h1>
+
+        <p>
+            Analyze recent Gmail messages for spam.
+        </p>
+
+    </div>
+
+
+    {% if gmail_connected %}
+
+    <a
+        href="/gmail/"
+        class="gmail-button"
+    >
+
+        ↻ Refresh Inbox
+
+    </a>
+
+    {% endif %}
+
+</header>
+
+
+{% if error %}
+
+<div class="alert error">
+
+    <strong>
+        Gmail Error:
+    </strong>
+
+    {{ error }}
+
+</div>
+
+{% endif %}
+
+
+{% if needs_auth %}
+
+<section class="gmail-connect-card">
+
+    <div class="gmail-large-icon">
+        ✉
+    </div>
+
+
+    <h2>
+        Connect Your Gmail Account
+    </h2>
+
+
+    <p>
+        Authorize the application to securely read your
+        Gmail inbox and classify recent messages using
+        the spam detection model.
+    </p>
+
+
+    <a
+        href="/gmail/authenticate/"
+        class="primary-action"
+    >
+
+        🔐 Connect Gmail
+
+    </a>
+
+
+    <span class="security-note">
+        🔒 Read-only Gmail access
+    </span>
+
+</section>
+
+{% endif %}
+
+
+{% if gmail_connected %}
+
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon total">
+            ✉
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Emails Analyzed
+            </span>
+
+            <h2>
+                {{ total }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon spam">
+            !
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Spam
+            </span>
+
+            <h2>
+                {{ spam_count }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon safe">
+            ✓
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Safe
+            </span>
+
+            <h2>
+                {{ ham_count }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon accuracy">
+            %
+        </div>
+
+        <div>
+
+            <span class="stat-label">
+                Spam Rate
+            </span>
+
+            <h2>
+                {{ spam_percentage }}%
+            </h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-card">
+
+    <div class="card-header">
+
+        <div>
+
+            <h2>
+                Recent Gmail Messages
+            </h2>
+
+            <p>
+                Messages retrieved from your inbox
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if emails %}
+
+    <div class="email-table-container">
+
+        <table class="email-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Sender
+                    </th>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Classification
+                    </th>
+
+                    <th>
+                        Confidence
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for email in emails %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="sender">
+
+                            <div class="avatar">
+
+                                {{ email.sender|slice:":1"|upper }}
+
+                            </div>
+
+                            <span>
+                                {{ email.sender }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="subject">
+
+                            {{ email.subject }}
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        {% if email.prediction == "Spam" %}
+
+                        <span class="badge spam-badge">
+
+                            ● Spam
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge safe-badge">
+
+                            ● Not Spam
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if email.confidence %}
+
+                            {{ email.confidence }}%
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div>
+            ✉
+        </div>
+
+        <h3>
+            No emails found
+        </h3>
+
+        <p>
+            There are no recent inbox messages available
+            for analysis.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+{% endif %}
+
+
+<footer>
+
+    <p>
+        Gmail Spam Detection
+        • Gmail API • OAuth 2.0 • Naive Bayes
+    </p>
+
+</footer>
+
+{% endblock %}

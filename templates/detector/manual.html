@@ -1,0 +1,193 @@
+{% extends "detector/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+Manual Check | SpamGuard
+{% endblock %}
+
+
+{% block content %}
+
+<header class="topbar">
+
+    <div>
+
+        <h1>
+            Manual Email Check
+        </h1>
+
+        <p>
+            Analyze an email message using the trained
+            Naive Bayes model.
+        </p>
+
+    </div>
+
+</header>
+
+
+{% if not model_loaded %}
+
+<div class="alert error">
+
+    <strong>
+        Model Error:
+    </strong>
+
+    The machine learning model could not be loaded.
+
+</div>
+
+{% endif %}
+
+
+<section class="dashboard-card manual-card">
+
+    <div class="card-header">
+
+        <div>
+
+            <h2>
+                Check an Email
+            </h2>
+
+            <p>
+                Paste the email subject and message below.
+            </p>
+
+        </div>
+
+        <div class="model-badge">
+            🧠 Naive Bayes
+        </div>
+
+    </div>
+
+
+    <form
+        id="prediction-form"
+    >
+
+        {% csrf_token %}
+
+
+        <label for="email-text">
+            Email Content
+        </label>
+
+
+        <textarea
+            id="email-text"
+            name="email_text"
+            placeholder="Paste the email message here..."
+            required
+        ></textarea>
+
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="predict-button"
+                id="predict-button"
+            >
+
+                🔍 Analyze Email
+
+            </button>
+
+
+            <button
+                type="button"
+                class="clear-button"
+                id="clear-button"
+            >
+
+                Clear
+
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <div
+        id="prediction-result"
+        class="prediction-result hidden"
+    >
+
+        <div
+            id="result-icon"
+            class="result-icon"
+        >
+            ✓
+        </div>
+
+
+        <div class="result-content">
+
+            <span>
+                Prediction Result
+            </span>
+
+            <h2 id="result-text">
+                Not Spam
+            </h2>
+
+            <p id="confidence-text">
+                Confidence: 0%
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="example-card">
+
+    <div>
+
+        <h3>
+            Test the model
+        </h3>
+
+        <p>
+            Try a suspicious promotional message or a
+            normal professional email to see how the
+            classifier responds.
+        </p>
+
+    </div>
+
+    <span>
+        Spam / Ham Classification
+    </span>
+
+</section>
+
+
+<footer>
+
+    <p>
+        Manual Email Classification
+        • Multinomial Naive Bayes
+    </p>
+
+</footer>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{% static 'detector/script.js' %}"
+></script>
+
+{% endblock %}
