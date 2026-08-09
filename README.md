@@ -522,8 +522,6 @@ Not Spam
 
 **Danish Altaf Solkar**
 
-Computer Department
-
 Machine Learning & Web Development Project
 
 ---
